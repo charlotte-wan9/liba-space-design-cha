@@ -1,92 +1,118 @@
-const HERO_BADGE_ICON = '/img/hero/badge_icon.svg'
-const HERO_MAIN_IMAGE = '/img/hero/main_image.png'
-const HERO_TREND_1 = '/img/hero/trend_1.svg'
-const HERO_TREND_2 = '/img/hero/trend_2.svg'
-const HERO_CHIP_NOTIFICATION = '/img/hero/chip_notification.svg'
-const HERO_CHIP_AI_ACTIONS = '/img/hero/chip_ai_actions.svg'
-const HERO_CHIP_AUTO_APPLY = '/img/hero/chip_auto_apply.svg'
-const HERO_STAR_L = '/img/hero/star_l.svg'
-const HERO_STAR_S = '/img/hero/star_s.svg'
-const HERO_DOT = '/img/hero/dot.svg'
+'use client'
+
+import { useEffect, useRef } from 'react'
+import { Zap, Target, FileCheck2 } from 'lucide-react'
+import CountUp from './CountUp'
+
+const HERO_IMAGE = '/img/hero/main_image.png'
 
 export default function Hero() {
+  const ref = useRef<HTMLElement>(null)
+
+  // Pointer parallax: the visual scene drifts with the cursor for depth.
+  // Decorative, so it's gated off for reduced-motion and touch, and the
+  // movement is smoothed by a CSS transition (cheap spring) so it never
+  // feels artificially glued to the pointer.
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    if (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      window.matchMedia('(hover: none)').matches
+    ) {
+      return
+    }
+
+    let raf = 0
+    const onMove = (e: PointerEvent) => {
+      if (raf) return
+      raf = requestAnimationFrame(() => {
+        raf = 0
+        const r = el.getBoundingClientRect()
+        const x = (e.clientX - r.left) / r.width - 0.5
+        const y = (e.clientY - r.top) / r.height - 0.5
+        el.style.setProperty('--hx', (x * 24).toFixed(2))
+        el.style.setProperty('--hy', (y * 24).toFixed(2))
+      })
+    }
+    const reset = () => {
+      el.style.setProperty('--hx', '0')
+      el.style.setProperty('--hy', '0')
+    }
+
+    el.addEventListener('pointermove', onMove, { passive: true })
+    el.addEventListener('pointerleave', reset)
+    return () => {
+      el.removeEventListener('pointermove', onMove)
+      el.removeEventListener('pointerleave', reset)
+      cancelAnimationFrame(raf)
+    }
+  }, [])
+
   return (
-    <section className="hero" id="hero">
-      <div className="hero-card">
-
-        {/* Left Content */}
-        <div className="hero-left fade-up">
-          <div className="hero-text-group">
-            <div className="hero-pill">
-              <img src={HERO_BADGE_ICON} alt="" width={20} height={20} />
-              <span>We apply. You interview.</span>
-            </div>
-
-            <h1 className="hero-heading">
-              The New Way Talent Meets{' '}
-              <span className="hero-heading-accent">Opportunity</span>{' '}
-              in the AI Era.
-            </h1>
-
-            <div className="hero-subtext-group">
-              <p className="hero-subtext">
-                We work for your career — even while you sleep.
-              </p>
-              <p className="hero-subtext hero-subtext--muted">
-                Discover opportunities · Optimize your resume · Auto-apply 24/7
-              </p>
-            </div>
+    <header className="mom-hero" id="hero" ref={ref}>
+      <div className="mom-wrap mom-hero-grid">
+        <div className="mom-hero-copy">
+          <div className="mom-tag">
+            <span className="mom-blip" />
+            <CountUp to={1284} /> roles matched in the last hour
           </div>
 
-          <a href="#" className="cta-btn">Start for Free</a>
+          <h1 className="mom-hero-h">
+            <span className="mom-hero-line">Stop searching.</span>
+            <span className="mom-hero-line">Start <em>landing.</em></span>
+          </h1>
+
+          <p className="mom-hero-sub">
+            JobNova&apos;s AI scans 50,000+ sources a second, matches the roles built
+            for you, and fires off tailored applications before anyone else even
+            sees the posting.
+          </p>
+
+          <div className="mom-hero-actions">
+            <a href="#" className="mom-btn mom-btn-lime mom-btn-lg">Start free</a>
+            <a href="#features" className="mom-btn mom-btn-line mom-btn-lg">See how it works</a>
+          </div>
+
+          <div className="mom-hero-meta">
+            <div className="mom-metric">
+              <b><CountUp to={50000} suffix="+" placeholder="0" /></b>
+              <span>sources / second</span>
+            </div>
+            <div className="mom-metric">
+              <b><CountUp to={8} suffix="hr" placeholder="0" /></b>
+              <span>avg listing freshness</span>
+            </div>
+            <div className="mom-metric">
+              <b><CountUp to={3} suffix="x" placeholder="0x" /></b>
+              <span>recruiter visibility</span>
+            </div>
+          </div>
         </div>
 
-        {/* Right Visual */}
-        <div className="hero-right">
-          <div className="hero-glow" />
-
+        <div className="mom-hero-visual">
+          <div className="mom-ring-line r2" aria-hidden />
+          <div className="mom-ring-line" aria-hidden />
+          <div className="mom-glow-ring" aria-hidden />
           <img
-            className="hero-img"
-            src={HERO_MAIN_IMAGE}
-            alt="Professional with AI job matching interface"
+            className="mom-hero-person"
+            src={HERO_IMAGE}
+            alt="Professional landing interviews with JobNova's AI agent"
           />
-
-          {/* Trend icons */}
-          <div className="hero-deco hero-trend t1">
-            <img src={HERO_TREND_1} alt="" width={58} height={58} />
+          <div className="mom-hud mom-hud-1">
+            <span className="mom-hud-ic"><Zap size={16} strokeWidth={2.4} /></span>
+            <div>Auto-applied<small>12 today · 0 effort</small></div>
           </div>
-          <div className="hero-deco hero-trend t2">
-            <img src={HERO_TREND_2} alt="" width={72} height={72} />
+          <div className="mom-hud mom-hud-2">
+            <span className="mom-hud-ic"><Target size={16} strokeWidth={2.4} /></span>
+            <div>94% match<small>Design Intern · Figma</small></div>
           </div>
-
-          {/* Feature chips */}
-          <div className="hero-chip chip-notification">
-            <img src={HERO_CHIP_NOTIFICATION} alt="" width={20} height={20} />
-            Instant Notification
+          <div className="mom-hud mom-hud-3">
+            <span className="mom-hud-ic"><FileCheck2 size={16} strokeWidth={2.4} /></span>
+            <div>ATS-optimized<small>Auto-tuned · every apply</small></div>
           </div>
-          <div className="hero-chip chip-ai-actions">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <circle cx="7.5" cy="15.5" r="5.5" />
-              <path d="M21 2l-9.6 9.6M15.5 7.5l3 3L22 7l-3-3" />
-            </svg>
-            Hidden Opportunity
-          </div>
-          <div className="hero-chip chip-auto-apply">
-            <img src={HERO_CHIP_AUTO_APPLY} alt="" width={20} height={20} />
-            Auto Apply
-          </div>
-
-          {/* Star decorations */}
-          <div className="hero-deco hero-star s1"><img src={HERO_STAR_L} alt="" width={45} height={45} /></div>
-          <div className="hero-deco hero-star s2"><img src={HERO_STAR_S} alt="" width={25} height={25} /></div>
-          <div className="hero-deco hero-star s3"><img src={HERO_STAR_S} alt="" width={25} height={25} /></div>
-
-          {/* Dot decorations */}
-          <div className="hero-deco hero-dot d1"><img src={HERO_DOT} alt="" width={23} height={23} /></div>
-          <div className="hero-deco hero-dot d2"><img src={HERO_DOT} alt="" width={23} height={23} /></div>
         </div>
-
       </div>
-    </section>
+    </header>
   )
 }

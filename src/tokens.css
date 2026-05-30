@@ -402,4 +402,48 @@
   /* Variant — Ghost (Transparent) */
   --btn-ghost-color:            var(--color-text-default);
   --btn-ghost-hover-bg:         var(--color-surface-muted);
+
+
+  /* ─────────────────────────────────────────
+     MOMENTUM — landing-page redesign theme
+     Bold, kinetic, electric. Near-black canvas ·
+     electric lime · mono telemetry. Scoped to
+     the public landing page via the `.momentum`
+     wrapper — does NOT affect the /jobs dashboard.
+  ───────────────────────────────────────── */
+  --mom-bg:        #0b0c09;                       /* near-black canvas        */
+  --mom-bg-2:      #131510;                       /* ticker / banded surface  */
+  --mom-surface:   #17190f;                       /* card surface             */
+  --mom-line:      rgba(255, 255, 255, 0.10);     /* hairline borders         */
+  --mom-line-lime: rgba(199, 242, 45, 0.30);      /* lime hairline            */
+  --mom-lime:      var(--palette-lime-300);        /* #c7f22d primary accent   */
+  --mom-lime-2:    var(--palette-lime-400);        /* #b0f809 deeper lime      */
+  --mom-white:     #f4f6ee;                        /* warm off-white text      */
+  --mom-dim:       rgba(244, 246, 238, 0.62);      /* secondary text           */
+  --mom-faint:     rgba(244, 246, 238, 0.55);      /* tertiary / labels        */
+  --mom-light:     #f1f3e9;                        /* light pricing panel bg   */
+  --mom-ink:       #14160e;                        /* text on lime             */
+
+  --mom-lime-soft-16: rgba(199, 242, 45, 0.16);    /* icon / glow fills        */
+  --mom-lime-soft-14: rgba(199, 242, 45, 0.14);
+  --mom-ink-soft-10:  rgba(20, 22, 14, 0.10);      /* tiles on lime card       */
+  --mom-ink-soft-60:  rgba(20, 22, 14, 0.60);
+  --mom-ink-soft-72:  rgba(20, 22, 14, 0.72);
+
+  --font-mono: 'Space Mono', monospace;
+
+  /* feature-preview mockups (dark-themed), scoped to .mom-arsenal-stage */
+  --fpv-stage:    #101208;                          /* preview stage backdrop   */
+  --fpv-card:     #1b1d12;                          /* mock card surface        */
+  --fpv-card-2:   #23261a;                          /* nested tile surface      */
+  --fpv-line:     rgba(244, 246, 238, 0.10);        /* skeleton / hairline      */
+  --fpv-line-2:   rgba(244, 246, 238, 0.16);        /* stronger hairline        */
+  --fpv-text:     #f4f6ee;                          /* primary mock text        */
+  --fpv-dim:      rgba(244, 246, 238, 0.62);        /* secondary mock text      */
+  --fpv-faint:    rgba(244, 246, 238, 0.42);        /* tertiary mock text       */
+  --fpv-amber:    #f0a23a;                          /* low ATS score (warning)  */
+  --fpv-indigo:   #8b93f8;                          /* agent "your turn" accent */
+  --fpv-indigo-soft: rgba(139, 147, 248, 0.14);
+  --fpv-green:    #4ade80;                           /* live / active            */
+  --fpv-lime-ink: rgba(199, 242, 45, 0.16);          /* lime fill on dark        */
 }

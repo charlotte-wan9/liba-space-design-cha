@@ -1,6 +1,8 @@
 import Nav from '@/components/Nav'
 import ScrollObserver from '@/components/ScrollObserver'
+import CursorGlow from '@/components/CursorGlow'
 import Hero from '@/components/Hero'
+import LiveTicker from '@/components/LiveTicker'
 import Why from '@/components/Why'
 import Features from '@/components/Features'
 import Pricing from '@/components/Pricing'
@@ -11,17 +13,19 @@ import Footer from '@/components/Footer'
 
 export default function Page() {
   return (
-    <>
+    <div className="momentum">
       <ScrollObserver />
+      <CursorGlow />
       <Nav />
       <Hero />
-      <Why />
+      <LiveTicker />
       <Features />
+      <Why />
       <Pricing />
       <Testimonials />
       <Faq />
       <Cta />
       <Footer />
-    </>
+    </div>
   )
 }

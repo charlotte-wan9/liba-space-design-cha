@@ -112,7 +112,7 @@ export default function UpgradePage() {
             </header>
 
             <div className="sub-upgrade-trial-card">
-              <p className="sub-upgrade-trial-title">3-days free trial</p>
+              <p className="sub-upgrade-trial-title">3-day free trial</p>
               <p className="sub-upgrade-trial-desc">
                 You will not be charged during the first 3 days. Your first payment is on {firstChargeDate}.
               </p>

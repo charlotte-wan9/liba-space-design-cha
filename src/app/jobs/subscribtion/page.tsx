@@ -36,7 +36,7 @@ const AVAILABLE_PLANS = [
   },
   {
     name: 'Pro',
-    desc: 'Unlock advanced AI capacities, maximize your job hunting success',
+    desc: 'Advanced AI tools to maximize your job-hunting success.',
     popular: true,
     current: true,
     price: { monthly: '$25.99', quarterly: '$15.99' },
@@ -47,7 +47,7 @@ const AVAILABLE_PLANS = [
   },
   {
     name: 'Pro+',
-    desc: 'Unlock advanced AI capacities, maximize your job hunting success',
+    desc: 'Maximum volume and priority — for an all-out search.',
     badge: 'Save 50%',
     price: { monthly: '$59.99', quarterly: '$29.99' },
     original: { monthly: '', quarterly: '$59.99/monthly' },
@@ -164,7 +164,7 @@ export default function SubscribtionPage() {
                 <CreditCard size={18} strokeWidth={1.9} />
                 <span className="sub-menu-label-row">
                   <span>subscribtion</span>
-                  <span className="sub-menu-trial-pill">3-days free trial</span>
+                  <span className="sub-menu-trial-pill">3-day free trial</span>
                 </span>
               </a>
               <a href="/" className="jb-user-menu-item"><LogOut size={18} strokeWidth={1.9} /><span>Log out</span></a>
@@ -258,7 +258,7 @@ export default function SubscribtionPage() {
 
                 <div className="plan-features">
                   <p className="plan-features-label">Features</p>
-                  <p className="plan-features-note">Everything in our free plan plus...</p>
+                  <p className="plan-features-note">Everything in the 3-day trial, plus:</p>
                   <ul className="plan-list">
                     {plan.features.map((feature) => (
                       <li key={feature}>
